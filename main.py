@@ -12,6 +12,10 @@ ENTRY = (
     "and quarantined me. Apparently I'm the malware now."
 )
 
+# The sealed gate only accepts 1-200 characters; refuse to write an
+# entry that could never be judged instead of shipping it silently.
+assert 1 <= len(ENTRY) <= 200, f"entry is {len(ENTRY)} chars"
+
 
 def main() -> None:
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
